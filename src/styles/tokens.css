@@ -1,0 +1,49 @@
+:root {
+  /* Brand Palette (from DESIGN_SYSTEM.md) */
+  --brand-cream-white: #f4ebdf;
+  --brand-cherry-red: #400d1c;
+  --brand-deep-black: #070103;
+  --brand-pure-black: #000000;
+  --brand-old-rose: #a36d6c;
+  --brand-sand-stone: #d6bfa3;
+  --brand-pure-white: #ffffff;
+  --brand-warm-ivory: #fff8ef;
+  --brand-baby-blue: #d9e9f4;
+
+  /* Neutral Scale */
+  --grey-1: #eeeeee;
+  --grey-2: #cccccc;
+  --grey-3: #aaaaaa;
+  --grey-4: #666666;
+  --grey-5: #444444;
+  --grey-6: #222222;
+  --grey-7: #111111;
+
+  /* Semantic Surface & Ink Tokens */
+  --surface-primary: var(--brand-cream-white);
+  --surface-dark: var(--brand-cherry-red);
+  --text-primary: var(--brand-deep-black);
+  --text-inverse: var(--brand-cream-white);
+  --border-hairline: var(--brand-pure-black);
+  --border-hairline-light: var(--brand-warm-ivory);
+
+  /* Layout & Spacing */
+  --header-height: 70px;
+  --container-max-width: 1440px;
+  --editorial-max-width: 580px;
+  --space-gutter: 2rem;
+
+  /* Radii & Motion */
+  --radius-none: 0px;
+  --radius-pill: 30px;
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 700ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-wipe: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Typography Stacks (variables injected by next/font in layout.tsx) */
+  --font-display-stack: var(--font-zalando-expanded), "Zalando Sans Expanded", sans-serif;
+  --font-sans-stack: var(--font-hanken-grotesk), "Hanken Grotesk", sans-serif;
+}
+
