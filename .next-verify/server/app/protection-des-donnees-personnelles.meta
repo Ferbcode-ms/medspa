@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/protection-des-donnees-personnelles/layout,_N_T_/protection-des-donnees-personnelles/page,_N_T_/protection-des-donnees-personnelles"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/6ea044fc722d16fa2597bc4c923849455b218bb643ee85f59fff8a10ee632001/$/protection-des-donnees-personnelles",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/protection-des-donnees-personnelles/page"
+    },
+    "isFallback": false
+  }
+}

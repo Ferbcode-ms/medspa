@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Hanken_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import { GsapProvider } from "@/components/animations/GsapProvider";
 import { PreloaderCurtain } from "@/components/animations/PreloaderCurtain";
+import { RouteTransition } from "@/components/animations/RouteTransition";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/navigation/Header";
 import { siteConfig } from "@/config/site";
@@ -91,7 +92,7 @@ export default function RootLayout({
         <GsapProvider>
           <PreloaderCurtain />
           <Header />
-          {children}
+          <RouteTransition>{children}</RouteTransition>
           <Footer />
         </GsapProvider>
       </body>

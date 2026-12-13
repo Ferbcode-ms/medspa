@@ -1,0 +1,20 @@
+{
+  "/api/contact/route": "/api/contact",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml",
+  "/icon.svg/route": "/icon.svg",
+  "/_not-found/page": "/_not-found",
+  "/carte-cadeau/page": "/carte-cadeau",
+  "/a-propos/page": "/a-propos",
+  "/appointment/page": "/appointment",
+  "/contact/page": "/contact",
+  "/categorie-preocupations/page": "/categorie-preocupations",
+  "/equipe/page": "/equipe",
+  "/categorie-solutions/page": "/categorie-solutions",
+  "/page": "/",
+  "/preoccupations-cat/[slug]/page": "/preoccupations-cat/[slug]",
+  "/mentions-legales/page": "/mentions-legales",
+  "/nos-solutions/[category]/[slug]/page": "/nos-solutions/[category]/[slug]",
+  "/tarifs/page": "/tarifs",
+  "/protection-des-donnees-personnelles/page": "/protection-des-donnees-personnelles"
+}

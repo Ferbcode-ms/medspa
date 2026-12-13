@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/appointment/layout,_N_T_/appointment/page,_N_T_/appointment"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/df0610fc17749efab6cf7f2f0b45a6bbdf7ad27ed40854d4f67c59a00bfc83b5/$/appointment",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/appointment/page"
+    },
+    "isFallback": false
+  }
+}

@@ -5,10 +5,8 @@ import { siteConfig } from "@/config/site";
 import { createGsapContext, gsap, prefersReducedMotion } from "@/lib/gsap";
 import { WaveMonogram } from "@/components/ui/BrandWordmark";
 
-const STORAGE_KEY = "solenne_preloader_seen";
-
 export function PreloaderCurtain() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const curtainRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const leftTextRef = useRef<HTMLSpanElement>(null);
@@ -17,85 +15,115 @@ export function PreloaderCurtain() {
   const percentRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY)) return;
-      sessionStorage.setItem(STORAGE_KEY, "1");
-      setVisible(true);
-    } catch {
+    if (prefersReducedMotion()) {
+      setVisible(false);
       return;
     }
-  }, []);
 
-  useEffect(() => {
-    if (!visible) return;
-
+    let isDisposed = false;
+    let loadHandled = false;
+    let delayTimer: ReturnType<typeof setTimeout> | null = null;
     const progress = { value: 0 };
-    const cleanup = createGsapContext(curtainRef.current, () => {
-      const tl = gsap.timeline({
-        onComplete: () => setVisible(false),
+
+    const updateProgressUi = () => {
+      if (percentRef.current) {
+        percentRef.current.textContent = `${Math.round(progress.value)}%`;
+      }
+      if (barRef.current) {
+        barRef.current.style.width = `${progress.value}%`;
+      }
+    };
+
+    const completeAndReveal = () => {
+      if (isDisposed || loadHandled) return;
+      loadHandled = true;
+
+      gsap.to(progress, {
+        value: 100,
+        duration: 0.3,
+        ease: "power2.inOut",
+        onUpdate: updateProgressUi,
+        onComplete: () => {
+          if (isDisposed || !curtainRef.current) {
+            if (!isDisposed) setVisible(false);
+            return;
+          }
+          gsap.to(curtainRef.current, {
+            yPercent: -100,
+            duration: 0.65,
+            ease: "power4.inOut",
+            force3D: true,
+            onComplete: () => {
+              if (!isDisposed) setVisible(false);
+            },
+          });
+        },
       });
+    };
+
+    const cleanupGsap = createGsapContext(curtainRef.current, () => {
+      const tl = gsap.timeline();
 
       if (logoRef.current) {
         tl.fromTo(
           logoRef.current,
-          { opacity: 0, scale: 0.92 },
-          { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" },
-          0.1
+          { scale: 0.92 },
+          { scale: 1, duration: 0.5, ease: "power2.out" },
+          0
         );
       }
 
       if (leftTextRef.current) {
         tl.fromTo(
           leftTextRef.current,
-          { opacity: 0, x: 18 },
-          { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" },
-          0.25
+          { x: 12 },
+          { x: 0, duration: 0.5, ease: "power2.out" },
+          0.05
         );
       }
 
       if (rightTextRef.current) {
         tl.fromTo(
           rightTextRef.current,
-          { opacity: 0, x: -18 },
-          { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" },
-          0.25
+          { x: -12 },
+          { x: 0, duration: 0.5, ease: "power2.out" },
+          0.05
         );
       }
 
+      // Smooth continuous single-ramp progress to 92% while assets settle
       tl.to(
         progress,
         {
-          value: 100,
-          duration: 0.8,
-          ease: "power2.inOut",
-          onUpdate: () => {
-            if (percentRef.current) {
-              percentRef.current.textContent = `${Math.round(progress.value)}%`;
-            }
-            if (barRef.current) {
-              barRef.current.style.width = `${progress.value}%`;
-            }
-          },
+          value: 92,
+          duration: 0.85,
+          ease: "power2.out",
+          onUpdate: updateProgressUi,
         },
-        0.05
+        0
       );
-
-      if (curtainRef.current) {
-        tl.to(
-          curtainRef.current,
-          {
-            yPercent: -100,
-            duration: 0.5,
-            ease: "power4.inOut",
-          },
-          0.95
-        );
-      }
     });
 
-    return cleanup;
-  }, [visible]);
+    const onWindowLoad = () => {
+      delayTimer = setTimeout(completeAndReveal, 500);
+    };
+
+    if (document.readyState === "complete") {
+      delayTimer = setTimeout(completeAndReveal, 750);
+    } else {
+      window.addEventListener("load", onWindowLoad, { once: true });
+    }
+
+    const fallbackTimer = setTimeout(completeAndReveal, 1600);
+
+    return () => {
+      isDisposed = true;
+      window.removeEventListener("load", onWindowLoad);
+      if (delayTimer) clearTimeout(delayTimer);
+      clearTimeout(fallbackTimer);
+      cleanupGsap();
+    };
+  }, []);
 
   if (!visible) return null;
 
@@ -103,7 +131,7 @@ export function PreloaderCurtain() {
     <div
       ref={curtainRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[var(--brand-cherry-red)] text-[var(--brand-cream-white)] pointer-events-none"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[var(--brand-cherry-red)] text-[var(--brand-cream-white)] pointer-events-none motion-reduce:hidden"
     >
       <div className="flex items-center gap-5 font-display text-[1rem] font-light uppercase tracking-wider">
         <span ref={leftTextRef}>{siteConfig.brandName}</span>
