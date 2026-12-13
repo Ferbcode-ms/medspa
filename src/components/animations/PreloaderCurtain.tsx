@@ -50,7 +50,7 @@ export function PreloaderCurtain() {
           }
           gsap.to(curtainRef.current, {
             yPercent: -100,
-            duration: 0.65,
+            duration: 0.55,
             ease: "power4.inOut",
             force3D: true,
             onComplete: () => {
@@ -96,7 +96,7 @@ export function PreloaderCurtain() {
         progress,
         {
           value: 92,
-          duration: 0.85,
+          duration: 0.65,
           ease: "power2.out",
           onUpdate: updateProgressUi,
         },
@@ -105,16 +105,16 @@ export function PreloaderCurtain() {
     });
 
     const onWindowLoad = () => {
-      delayTimer = setTimeout(completeAndReveal, 500);
+      delayTimer = setTimeout(completeAndReveal, 220);
     };
 
     if (document.readyState === "complete") {
-      delayTimer = setTimeout(completeAndReveal, 750);
+      delayTimer = setTimeout(completeAndReveal, 350);
     } else {
       window.addEventListener("load", onWindowLoad, { once: true });
     }
 
-    const fallbackTimer = setTimeout(completeAndReveal, 1600);
+    const fallbackTimer = setTimeout(completeAndReveal, 1100);
 
     return () => {
       isDisposed = true;

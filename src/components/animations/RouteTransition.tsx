@@ -90,7 +90,7 @@ export function RouteTransition({ children }: { children: React.ReactNode }) {
           curtain,
           {
             yPercent: 0,
-            duration: 0.42,
+            duration: 0.36,
             ease: "power3.inOut",
             force3D: true,
           },
@@ -175,7 +175,7 @@ export function RouteTransition({ children }: { children: React.ReactNode }) {
           curtain,
           {
             yPercent: -100,
-            duration: 0.58,
+            duration: 0.52,
             ease: "power4.inOut",
             force3D: true,
           },
