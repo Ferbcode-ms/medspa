@@ -47,9 +47,10 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
   return (
     <div
       id="fullscreen-menu"
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
-      aria-label="Menu de navigation"
+      aria-label="Navigation menu"
       aria-hidden={!isOpen}
       className={cn(
         "fixed inset-0 z-[1002] h-[100dvh] w-full overflow-y-auto bg-[var(--brand-cherry-red)] p-4 text-[var(--brand-cream-white)] transition-opacity duration-500 ease-in-out md:p-8",
@@ -65,7 +66,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
             onClick={onClose}
             className="-mr-2 -mt-2 inline-flex min-h-[44px] cursor-pointer items-center px-2 font-display text-[0.7rem] font-light uppercase tracking-normal text-[var(--brand-cream-white)] transition-opacity duration-200 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-cream-white)]"
           >
-            Fermer
+            Close
           </button>
         </div>
 
@@ -83,7 +84,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
             <BrandWordmark />
           </Link>
 
-          <nav aria-label="Menu plein écran" className="flex w-full max-w-[460px] flex-col gap-3 xl:gap-2">
+          <nav aria-label="Fullscreen menu" className="flex w-full max-w-[460px] flex-col gap-3 xl:gap-2">
             {fullscreenNavItems.map((item) => {
               const isHovered = item.menuKey && hoveredSubmenu === item.menuKey;
               return (
@@ -130,6 +131,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
                         <Link
                           key={c.href}
                           href={c.href}
+                          prefetch={false}
                           onClick={onClose}
                           className="py-0.5 font-display text-[0.9rem] font-light leading-[1.5] text-[var(--brand-cream-white)]/90"
                         >
@@ -145,6 +147,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
                         <Link
                           key={cat.title}
                           href={cat.anchorHref}
+                          prefetch={false}
                           onClick={onClose}
                           className="py-0.5 font-display text-[0.9rem] font-light leading-[1.5] text-[var(--brand-cream-white)]/90"
                         >
@@ -172,6 +175,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
                 <Link
                   key={c.href}
                   href={c.href}
+                  prefetch={false}
                   onClick={onClose}
                   className="font-display text-[0.9rem] font-light text-[var(--brand-cream-white)] transition-opacity duration-200 hover:opacity-70"
                 >
@@ -192,6 +196,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
                 <Link
                   key={cat.title}
                   href={cat.anchorHref}
+                  prefetch={false}
                   onClick={onClose}
                   className="font-display text-[0.9rem] font-light text-[var(--brand-cream-white)] transition-opacity duration-200 hover:opacity-70"
                 >
@@ -246,15 +251,14 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
                 {social.label}
               </a>
             ))}
-            <a
+            <Link
               href={siteConfig.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={onClose}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-pill)] border-[0.5px] border-[var(--brand-cream-white)] px-4 py-2 font-display text-[0.7rem] uppercase md:hidden"
             >
               <WaveMonogram />
               <span>{siteConfig.bookingLabel}</span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

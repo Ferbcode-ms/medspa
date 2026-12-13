@@ -21,7 +21,7 @@ export function DesktopNavigation({
   onCloseMenu,
 }: DesktopNavigationProps) {
   return (
-    <nav aria-label="Navigation principale" className="hidden items-center xl:flex">
+    <nav aria-label="Primary navigation" className="hidden items-center xl:flex">
       {mainNavLinks.map((item) => {
         const menuKey = item.hasMegaMenu ?? null;
         const isDropdown = menuKey !== null;

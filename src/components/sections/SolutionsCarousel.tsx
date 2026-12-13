@@ -99,13 +99,14 @@ export function SolutionsCarousel() {
       {/* Horizontal Editorial Card Track */}
       <div
         ref={trackRef}
-        aria-label="Catégories de solutions"
+        aria-label="Solution categories"
         className="flex gap-4 overflow-x-auto px-4 pb-2 md:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {solutionsCarouselItems.map((item, idx) => (
+        {solutionsCarouselItems.map((item) => (
           <Link
             key={item.href}
             href={item.href}
+            prefetch={false}
             data-solution-card
             className="group flex w-[76vw] max-w-[340px] shrink-0 flex-col gap-3 sm:w-[360px] lg:w-[400px]"
           >
@@ -114,7 +115,7 @@ export function SolutionsCarousel() {
                 src={item.image.src}
                 alt={item.image.alt}
                 fill
-                loading={idx < 3 ? "eager" : undefined}
+                loading="lazy"
                 sizes="(max-width: 640px) 76vw, 400px"
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
@@ -132,7 +133,7 @@ export function SolutionsCarousel() {
           <button
             type="button"
             onClick={() => scrollTrack(-1)}
-            aria-label="Solution précédente"
+            aria-label="Previous solution"
             className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[var(--brand-pure-black)] bg-[var(--brand-cream-white)] text-[var(--brand-deep-black)] transition-colors duration-200 hover:bg-[var(--brand-deep-black)] hover:text-[var(--brand-cream-white)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-cherry-red)]"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
@@ -140,7 +141,7 @@ export function SolutionsCarousel() {
           <button
             type="button"
             onClick={() => scrollTrack(1)}
-            aria-label="Solution suivante"
+            aria-label="Next solution"
             className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[var(--brand-pure-black)] bg-[var(--brand-cream-white)] text-[var(--brand-deep-black)] transition-colors duration-200 hover:bg-[var(--brand-deep-black)] hover:text-[var(--brand-cream-white)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-cherry-red)]"
           >
             <ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
@@ -148,7 +149,7 @@ export function SolutionsCarousel() {
         </div>
 
         <AppLink href="/categorie-solutions" pillVariant="outline-dark">
-          Voir toutes les solutions
+          View All Solutions
         </AppLink>
       </div>
     </Section>

@@ -6,11 +6,11 @@ import { ClinicIllustration } from "@/components/ui/ClinicIllustration";
 import { ContactForm } from "@/components/layout/ContactForm";
 
 const footerNavLinks = [
-  { label: "Vos préoccupations", href: "/categorie-preocupations" },
-  { label: "Nos solutions", href: "/categorie-solutions" },
-  { label: "À propos", href: "/a-propos" },
-  { label: "Tarifs", href: "/tarifs" },
-  { label: "Carte cadeau", href: "/carte-cadeau" },
+  { label: "Concerns", href: "/categorie-preocupations" },
+  { label: "Solutions", href: "/categorie-solutions" },
+  { label: "About", href: "/a-propos" },
+  { label: "Pricing", href: "/tarifs" },
+  { label: "Gift Card", href: "/carte-cadeau" },
 ] as const;
 
 export function Footer() {
@@ -32,7 +32,7 @@ export function Footer() {
             <div className="p-6 md:p-10">
               <FadeIn y={18} duration={0.85}>
                 <p className="max-w-[540px] font-display text-[1.125rem] md:text-[1.3rem] font-normal leading-[1.5] text-[var(--brand-pure-white)]">
-                  Une question ? Contactez-nous, nous vous répondrons le plus rapidement
+                  Have a question? Get in touch and our team will respond as soon as
                   possible.
                 </p>
               </FadeIn>
@@ -99,7 +99,7 @@ export function Footer() {
 
             <div className="flex flex-col items-start gap-2 font-display text-[0.7rem] font-light uppercase leading-[1.5]">
               <Link href="/contact" className="hover:underline underline-offset-4">
-                Adresse
+                Address
               </Link>
               <a
                 href={siteConfig.contact.mapsUrl}

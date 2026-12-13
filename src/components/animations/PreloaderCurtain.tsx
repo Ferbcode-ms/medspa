@@ -9,12 +9,12 @@ const STORAGE_KEY = "solenne_preloader_seen";
 
 export function PreloaderCurtain() {
   const [visible, setVisible] = useState(false);
-  const [percent, setPercent] = useState(0);
   const curtainRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const leftTextRef = useRef<HTMLSpanElement>(null);
   const rightTextRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
+  const percentRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -67,16 +67,18 @@ export function PreloaderCurtain() {
         progress,
         {
           value: 100,
-          duration: 1.35,
+          duration: 0.8,
           ease: "power2.inOut",
           onUpdate: () => {
-            setPercent(Math.round(progress.value));
+            if (percentRef.current) {
+              percentRef.current.textContent = `${Math.round(progress.value)}%`;
+            }
             if (barRef.current) {
               barRef.current.style.width = `${progress.value}%`;
             }
           },
         },
-        0.1
+        0.05
       );
 
       if (curtainRef.current) {
@@ -84,10 +86,10 @@ export function PreloaderCurtain() {
           curtainRef.current,
           {
             yPercent: -100,
-            duration: 0.75,
+            duration: 0.5,
             ease: "power4.inOut",
           },
-          1.55
+          0.95
         );
       }
     });
@@ -112,8 +114,8 @@ export function PreloaderCurtain() {
       </div>
 
       <div className="mt-8 flex flex-col items-center gap-3">
-        <span className="font-sans text-[0.8rem] font-light tabular-nums">
-          {percent}%
+        <span ref={percentRef} className="font-sans text-[0.8rem] font-light tabular-nums">
+          0%
         </span>
         <div className="relative h-[1px] w-[200px] overflow-hidden bg-[var(--brand-cream-white)]/25">
           <div

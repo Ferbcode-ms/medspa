@@ -46,12 +46,12 @@ export function TarifsDirectory({ categories }: TarifsDirectoryProps) {
         <aside className="px-5 pt-10 pb-4 md:px-10 lg:col-span-4 lg:py-14">
           <div className="lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
             <Heading as="h1" variant="page" className="text-[var(--brand-deep-black)]">
-              Tarifs
+              Pricing
             </Heading>
 
             {/* Desktop Vertical Nav with Active Arrow Indicator */}
             <nav
-              aria-label="Catégories de tarifs"
+              aria-label="Pricing categories"
               className="mt-12 hidden flex-col items-start gap-2.5 lg:flex"
             >
               {categories.map((cat) => {
@@ -86,7 +86,7 @@ export function TarifsDirectory({ categories }: TarifsDirectoryProps) {
 
         {/* Mobile/Tablet Horizontal Sticky Jump Bar */}
         <nav
-          aria-label="Catégories de tarifs mobile"
+          aria-label="Mobile pricing categories"
           className="sticky top-[var(--header-height)] z-20 flex gap-3 overflow-x-auto border-y-[0.5px] border-[var(--brand-pure-black)] bg-[var(--brand-cream-white)] px-5 py-3 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {categories.map((cat) => {

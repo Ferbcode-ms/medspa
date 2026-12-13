@@ -8,7 +8,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contactez le centre de médecine esthétique Solenne à Bastia, prenez rendez-vous en ligne ou écrivez directement à notre équipe.",
+    "Contact Solenne aesthetic medicine clinic in Bastia, book an appointment online, or write directly to our care team.",
   alternates: {
     canonical: "/contact",
   },
@@ -25,7 +25,7 @@ export default function ContactPage() {
           <div className="flex flex-col justify-between gap-8 p-6 md:p-10 lg:col-span-5">
             <div className="space-y-4">
               <SectionLabel variant="eyebrow" className="text-[var(--brand-cream-white)]">
-                Bastia, Corse
+                Bastia, Corsica
               </SectionLabel>
               <Heading as="h1" variant="page" className="text-[var(--brand-pure-white)]">
                 Contact
@@ -42,7 +42,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 gap-8 border-t-[0.5px] border-[var(--brand-cream-white)]/80 p-6 sm:grid-cols-3 md:p-10 lg:col-span-7 lg:border-t-0 lg:border-l-[0.5px]">
             <div className="flex flex-col gap-2">
               <span className="font-display text-[0.7rem] font-normal uppercase text-[var(--brand-cream-white)]/70">
-                Adresse
+                Address
               </span>
               <a
                 href={siteConfig.contact.mapsUrl}
@@ -60,7 +60,7 @@ export default function ContactPage() {
 
             <div className="flex flex-col gap-2">
               <span className="font-display text-[0.7rem] font-normal uppercase text-[var(--brand-cream-white)]/70">
-                Téléphone & E-mail
+                Phone &amp; Email
               </span>
               <a
                 href={siteConfig.contact.phoneHref}
@@ -81,7 +81,7 @@ export default function ContactPage() {
                 Consultations
               </span>
               <p className="font-sans text-[0.85rem] font-light leading-[1.55] text-[var(--brand-cream-white)]/90">
-                Uniquement sur rendez-vous via Doctolib ou via le formulaire ci-dessous.
+                By appointment only — book online or submit an inquiry via the form below.
               </p>
             </div>
           </div>

@@ -24,7 +24,7 @@ export function Hero() {
       if (imageWrapRef.current) {
         tl.from(
           imageWrapRef.current,
-          { scale: 1.06, duration: 1.25, clearProps: "transform" },
+          { scale: 1.05, duration: 1.15, clearProps: "transform,willChange" },
           0
         );
       }
@@ -39,13 +39,12 @@ export function Hero() {
         tl.from(
           textTargets,
           {
-            y: 22,
-            opacity: 0,
-            duration: 0.85,
-            stagger: 0.12,
-            clearProps: "transform,opacity",
+            y: 16,
+            duration: 0.75,
+            stagger: 0.09,
+            clearProps: "transform",
           },
-          0.15
+          0.08
         );
       }
 
@@ -73,7 +72,7 @@ export function Hero() {
       {/* Full-Bleed Macro Editorial Portrait */}
       <div
         ref={imageWrapRef}
-        className="absolute inset-0 h-full w-full will-change-transform"
+        className="absolute inset-0 h-full w-full"
       >
         <div ref={parallaxImgRef} className="relative h-[112%] w-full -top-[4%]">
           <Image
@@ -81,6 +80,7 @@ export function Hero() {
             alt={plannedAssets.hero.alt}
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover object-[50%_28%]"
           />

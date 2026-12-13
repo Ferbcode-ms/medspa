@@ -13,6 +13,12 @@ export function ConcernsSplitSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [mountedIndices, setMountedIndices] = useState<number[]>([0]);
+
+  const activateIndex = (idx: number) => {
+    setActiveIndex(idx);
+    setMountedIndices((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
+  };
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -45,26 +51,29 @@ export function ConcernsSplitSection() {
       hairlineBottom
       className="grid grid-cols-1 lg:h-[90vh] lg:min-h-[680px] lg:max-h-[860px] xl:min-h-[760px] lg:grid-cols-2"
     >
-      {/* Left Column: Crossfading Editorial Portrait Stack */}
+      {/* Left Column: Crossfading Editorial Portrait Stack (lazy-mounted on interaction) */}
       <div className="relative h-[400px] w-full overflow-hidden sm:h-[520px] lg:h-full">
-        {concernsSplitItems.map((item, idx) => (
-          <div
-            key={`${item.index}-${item.href}`}
-            aria-hidden={idx !== activeIndex}
-            className={cn(
-              "absolute inset-0 h-full w-full transition-opacity duration-400 ease-out",
-              idx === activeIndex ? "opacity-100" : "pointer-events-none opacity-0"
-            )}
-          >
-            <Image
-              src={item.image.src}
-              alt={item.image.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-        ))}
+        {concernsSplitItems.map((item, idx) => {
+          if (!mountedIndices.includes(idx)) return null;
+          return (
+            <div
+              key={`${item.index}-${item.href}`}
+              aria-hidden={idx !== activeIndex}
+              className={cn(
+                "absolute inset-0 h-full w-full transition-opacity duration-400 ease-out",
+                idx === activeIndex ? "opacity-100" : "pointer-events-none opacity-0"
+              )}
+            >
+              <Image
+                src={item.image.src}
+                alt={item.image.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          );
+        })}
       </div>
 
       {/* Right Column: Centered Numbered 1-10 Index */}
@@ -76,8 +85,9 @@ export function ConcernsSplitSection() {
               <li key={item.index}>
                 <Link
                   href={item.href}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onFocus={() => setActiveIndex(idx)}
+                  prefetch={false}
+                  onMouseEnter={() => activateIndex(idx)}
+                  onFocus={() => activateIndex(idx)}
                   className={cn(
                     "inline-flex items-baseline justify-center gap-1.5 py-0.5 transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-cherry-red)] lg:py-0",
                     isActive ? "opacity-100" : "opacity-85 hover:opacity-100"
@@ -102,7 +112,7 @@ export function ConcernsSplitSection() {
 
         <div className="mt-10">
           <AppLink href="/categorie-preocupations" pillVariant="outline-dark">
-            Voir toutes les préoccupations
+            View All Concerns
           </AppLink>
         </div>
       </div>

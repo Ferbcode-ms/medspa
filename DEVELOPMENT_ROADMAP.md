@@ -89,3 +89,13 @@ This roadmap sequences the original Next.js App Router implementation cleanly, k
 2. **Verification & Documentation:**
    - Verified `tsc --noEmit`, `next lint`, production `next build`, live `next start` HTTP/SEO/API/404 checks, and Chrome CDP Core Web Vitals (`FCP`, `LCP`, `CLS`, resource sizes).
    - Generated `FINAL_AUDIT_REPORT.md` with full findings, limitations, and Cloudflare deployment instructions.
+
+---
+
+## Post-Phase 8 Enhancements & Performance Optimization ✅ COMPLETED
+
+1. **Full Catalog Completion, Smooth Scroll & English Localization:**
+   - Implemented `/categorie-preocupations`, `/preoccupations-cat/[slug]`, `/categorie-solutions`, `/nos-solutions/[category]/[slug]`, `/carte-cadeau`, `/mentions-legales`, `/protection-des-donnees-personnelles`, `/appointment` (`/api/contact`), Lenis smooth scrolling, and full English localization (`lang="en"`).
+2. **Production Performance Optimization (`PERFORMANCE_AUDIT.md`, `PERFORMANCE_OPTIMIZATION_REPORT.md`):**
+   - Compressed all 12 source images (`8.32 MB → 1.84 MB`), fixed `/appointment` CLS (`0.5154 → 0.0029`), eliminated Preloader React re-render churn, gated NarrativeSection cursor RAF & ApproachSection auto-advance via `IntersectionObserver`, lazy-mounted closed `MegaMenu`/`MobileNavigation` overlays (`prefetch={false}`), trimmed unused font weights, and added static asset immutable cache headers.
+   - Re-verified `next lint`, `tsc --noEmit`, `opennextjs-cloudflare build` (`58/58` static pages → `.open-next/worker.js`), `wrangler deploy --dry-run`, and 6-viewport Chrome CDP checks (`1440px`–`360px`) with zero errors.

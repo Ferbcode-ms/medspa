@@ -14,6 +14,7 @@ export function ApproachSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [isPaused, setIsPaused] = useState(false);
+  const [inView, setInView] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
@@ -83,14 +84,25 @@ export function ApproachSection() {
   }, [activeIndex, direction]);
 
   useEffect(() => {
-    if (isPaused || prefersReducedMotion()) return;
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => setInView(Boolean(entries[0]?.isIntersecting)),
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || isPaused || prefersReducedMotion()) return;
 
     const timer = setInterval(() => {
       goTo(activeIndex + 1, 1);
     }, 5000);
 
     return () => clearInterval(timer);
-  }, [activeIndex, goTo, isPaused]);
+  }, [activeIndex, goTo, inView, isPaused]);
 
   return (
     <Section
@@ -120,7 +132,7 @@ export function ApproachSection() {
       {/* Top-Left Section Eyebrow */}
       <div className="relative z-10">
         <SectionLabel variant="eyebrow" className="text-[var(--brand-cream-white)]">
-          Notre approche
+          Our Approach
         </SectionLabel>
       </div>
 
@@ -164,7 +176,7 @@ export function ApproachSection() {
         <button
           type="button"
           onClick={() => goTo(activeIndex - 1, -1)}
-          aria-label="Pilier précédent"
+          aria-label="Previous pillar"
           className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[var(--brand-pure-white)] text-[var(--brand-pure-white)] transition-colors duration-200 hover:bg-[var(--brand-pure-white)] hover:text-[var(--brand-deep-black)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-pure-white)]"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
@@ -172,7 +184,7 @@ export function ApproachSection() {
         <button
           type="button"
           onClick={() => goTo(activeIndex + 1, 1)}
-          aria-label="Pilier suivant"
+          aria-label="Next pillar"
           className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[var(--brand-pure-white)] text-[var(--brand-pure-white)] transition-colors duration-200 hover:bg-[var(--brand-pure-white)] hover:text-[var(--brand-deep-black)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-pure-white)]"
         >
           <ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />

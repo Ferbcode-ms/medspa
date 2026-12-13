@@ -4,9 +4,9 @@ import { SolutionsCarousel } from "@/components/sections/SolutionsCarousel";
 import { TarifsDirectory } from "@/components/sections/TarifsDirectory";
 
 export const metadata: Metadata = {
-  title: "Tarifs",
+  title: "Pricing",
   description:
-    "Consultez les tarifs indicatifs du centre de médecine esthétique Solenne à Bastia : injections, médecine esthétique, lasers médicaux, épilation définitive et soins capillaires.",
+    "View indicative pricing at Solenne aesthetic medicine clinic in Bastia: injectables, aesthetic medicine, medical lasers, hair removal, and scalp therapies.",
   alternates: {
     canonical: "/tarifs",
   },

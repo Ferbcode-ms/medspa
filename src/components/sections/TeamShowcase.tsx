@@ -44,7 +44,7 @@ export function TeamShowcase({ doctors }: TeamShowcaseProps) {
               onClick={() => {
                 if (pos === "side") shift(idx === 0 ? -1 : 1);
               }}
-              aria-label={pos === "side" ? `Voir ${doc.name}` : doc.name}
+              aria-label={pos === "side" ? `View ${doc.name}` : doc.name}
               className={
                 pos === "side"
                   ? "relative aspect-[3/4] w-full cursor-pointer overflow-hidden bg-[var(--brand-sand-stone)]/30"
@@ -82,7 +82,7 @@ export function TeamShowcase({ doctors }: TeamShowcaseProps) {
         <button
           type="button"
           onClick={() => shift(-1)}
-          aria-label="Praticien précédent"
+          aria-label="Previous doctor"
           className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[var(--brand-pure-black)] bg-[var(--brand-cream-white)] text-[var(--brand-deep-black)] transition-colors duration-200 hover:bg-[var(--brand-deep-black)] hover:text-[var(--brand-cream-white)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-cherry-red)]"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />
@@ -90,7 +90,7 @@ export function TeamShowcase({ doctors }: TeamShowcaseProps) {
         <button
           type="button"
           onClick={() => shift(1)}
-          aria-label="Praticien suivant"
+          aria-label="Next doctor"
           className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[var(--brand-pure-black)] bg-[var(--brand-cream-white)] text-[var(--brand-deep-black)] transition-colors duration-200 hover:bg-[var(--brand-deep-black)] hover:text-[var(--brand-cream-white)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-cherry-red)]"
         >
           <ArrowRight className="h-4 w-4" strokeWidth={1.25} aria-hidden="true" />

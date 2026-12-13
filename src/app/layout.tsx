@@ -10,7 +10,7 @@ import "./globals.css";
 
 const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400", "500"],
   variable: "--font-hanken-grotesk",
   display: "swap",
 });
@@ -84,7 +84,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="fr"
+      lang="en"
       className={`${hankenGrotesk.variable} ${zalandoSansExpanded.variable} ${cormorantGaramond.variable}`}
     >
       <body>

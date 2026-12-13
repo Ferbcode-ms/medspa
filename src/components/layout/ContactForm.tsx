@@ -36,7 +36,7 @@ export function ContactForm() {
     if (!fields.email.trim() || !fields.email.includes("@") || fields.message.trim().length < 5) {
       setStatus("error");
       setErrorMessage(
-        "Veuillez renseigner un e-mail valide ainsi qu’un message (5 caractères minimum)."
+        "Please enter a valid email address and a message (at least 5 characters)."
       );
       return;
     }
@@ -54,7 +54,7 @@ export function ContactForm() {
 
       if (!response.ok || !result.ok) {
         setStatus("error");
-        setErrorMessage(result.error || "Une erreur est survenue lors de l’envoi.");
+        setErrorMessage(result.error || "An error occurred while sending your message.");
         return;
       }
 
@@ -62,7 +62,7 @@ export function ContactForm() {
       setFields(initialFields);
     } catch {
       setStatus("error");
-      setErrorMessage("Impossible d’envoyer votre message pour le moment.");
+      setErrorMessage("Unable to send your message right now. Please try again shortly.");
     }
   };
 
@@ -73,15 +73,15 @@ export function ContactForm() {
     return (
       <div className="border-t-[0.5px] border-[var(--brand-cream-white)]/80 p-6 md:p-10">
         <p className="font-display text-[1.1rem] font-light leading-[1.5] text-[var(--brand-pure-white)]">
-          Merci, votre message a bien été envoyé. Nous vous recontacterons dès que
-          possible. Belle journée.
+          Thank you—your message has been sent. We will get back to you as soon as
+          possible.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
           className="mt-6 cursor-pointer font-display text-[0.75rem] uppercase underline underline-offset-4 text-[var(--brand-cream-white)]"
         >
-          Envoyer un autre message
+          Send another message
         </button>
       </div>
     );
@@ -96,13 +96,13 @@ export function ContactForm() {
       <div className="grid grid-cols-1 border-b-[0.5px] border-[var(--brand-cream-white)]/80 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-firstName" className="sr-only">
-            Prénom
+            First Name
           </label>
           <input
             id="contact-firstName"
             name="firstName"
             type="text"
-            placeholder="Prénom"
+            placeholder="First Name"
             value={fields.firstName}
             onChange={handleChange("firstName")}
             className={inputClass}
@@ -110,13 +110,13 @@ export function ContactForm() {
         </div>
         <div className="border-t-[0.5px] border-[var(--brand-cream-white)]/80 sm:border-t-0 sm:border-l-[0.5px]">
           <label htmlFor="contact-lastName" className="sr-only">
-            Nom
+            Last Name
           </label>
           <input
             id="contact-lastName"
             name="lastName"
             type="text"
-            placeholder="Nom"
+            placeholder="Last Name"
             value={fields.lastName}
             onChange={handleChange("lastName")}
             className={inputClass}
@@ -127,14 +127,14 @@ export function ContactForm() {
       <div className="grid grid-cols-1 border-b-[0.5px] border-[var(--brand-cream-white)]/80 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-email" className="sr-only">
-            E-Mail
+            Email
           </label>
           <input
             id="contact-email"
             name="email"
             type="email"
             required
-            placeholder="E-Mail"
+            placeholder="Email"
             value={fields.email}
             onChange={handleChange("email")}
             className={inputClass}
@@ -142,13 +142,13 @@ export function ContactForm() {
         </div>
         <div className="border-t-[0.5px] border-[var(--brand-cream-white)]/80 sm:border-t-0 sm:border-l-[0.5px]">
           <label htmlFor="contact-phone" className="sr-only">
-            N° de téléphone
+            Phone Number
           </label>
           <input
             id="contact-phone"
             name="phone"
             type="tel"
-            placeholder="N° de téléphone"
+            placeholder="Phone Number"
             value={fields.phone}
             onChange={handleChange("phone")}
             className={inputClass}
@@ -186,7 +186,7 @@ export function ContactForm() {
             disabled={status === "submitting"}
             className="min-w-[190px]"
           >
-            {status === "submitting" ? "Envoi…" : "Envoyer"}
+            {status === "submitting" ? "Sending…" : "Send Message"}
           </Button>
         </div>
       </div>

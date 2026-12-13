@@ -13,19 +13,19 @@ export const assetPaths = {
 export const plannedAssets = {
   hero: {
     src: "/images/hero/hero-portrait.jpg",
-    alt: "Portrait macro lumière naturelle — Solenne Centre de médecine esthétique",
+    alt: "Natural-light macro portrait — Solenne Aesthetic Medicine Clinic",
     width: 1024,
     height: 1024,
   },
   clinicFacade: {
     src: "/images/clinic/facade.jpg",
-    alt: "Façade architecturale du centre esthétique à Bastia",
+    alt: "Architectural facade of the aesthetic clinic in Bastia",
     width: 1440,
     height: 960,
   },
   clinicInterior: {
     src: "/images/clinic/interior.jpg",
-    alt: "Espace de soin et d'accueil épuré en pierre naturelle",
+    alt: "Minimalist treatment room and natural stone reception lounge",
     width: 800,
     height: 1067,
   },

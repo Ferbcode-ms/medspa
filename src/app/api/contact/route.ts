@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     body = (await request.json()) as ContactPayload;
   } catch {
     return NextResponse.json(
-      { ok: false, error: "Format de requête invalide." },
+      { ok: false, error: "Invalid request format." },
       { status: 400 }
     );
   }
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
 
   if (!email || !EMAIL_PATTERN.test(email)) {
     return NextResponse.json(
-      { ok: false, error: "Veuillez renseigner une adresse e-mail valide." },
+      { ok: false, error: "Please provide a valid email address." },
       { status: 400 }
     );
   }
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Veuillez saisir un message d’au moins 5 caractères.",
+        error: "Please enter a message of at least 5 characters.",
       },
       { status: 400 }
     );
@@ -60,13 +60,13 @@ export async function POST(request: Request) {
       });
       if (!forwardRes.ok) {
         return NextResponse.json(
-          { ok: false, error: "Service de messagerie temporairement indisponible." },
+          { ok: false, error: "Messaging service temporarily unavailable." },
           { status: 502 }
         );
       }
     } catch {
       return NextResponse.json(
-        { ok: false, error: "Impossible de transmettre votre message actuellement." },
+        { ok: false, error: "Unable to deliver your message right now." },
         { status: 502 }
       );
     }

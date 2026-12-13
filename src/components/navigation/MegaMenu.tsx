@@ -31,16 +31,18 @@ export function MegaMenu({ activeMenu, onClose }: MegaMenuProps) {
             <div className="flex flex-col items-start">
               <Link
                 href="/categorie-preocupations"
+                prefetch={false}
                 onClick={onClose}
                 className="font-display text-[0.9rem] font-light uppercase text-[var(--brand-cream-white)] transition-opacity duration-200 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-cream-white)]"
               >
-                Vos préoccupations
+                Concerns
               </Link>
               <div className="mt-8 grid w-full max-w-[72%] grid-cols-2 gap-x-12 gap-y-2.5">
                 {concernNavLinks.map((concern) => (
                   <Link
                     key={concern.href}
                     href={concern.href}
+                    prefetch={false}
                     onClick={onClose}
                     className="font-display text-[0.9rem] font-light text-[var(--brand-cream-white)] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-cream-white)]"
                   >
@@ -55,16 +57,18 @@ export function MegaMenu({ activeMenu, onClose }: MegaMenuProps) {
             <div className="flex flex-col items-start">
               <Link
                 href="/categorie-solutions"
+                prefetch={false}
                 onClick={onClose}
                 className="font-display text-[0.9rem] font-light uppercase text-[var(--brand-cream-white)] transition-opacity duration-200 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-cream-white)]"
               >
-                Nos solutions
+                Solutions
               </Link>
               <div className="mt-6 grid w-full grid-cols-4 gap-x-6 gap-y-8">
                 {solutionCategories.map((category) => (
                   <div key={category.title} className="flex flex-col items-start gap-2">
                     <Link
                       href={category.anchorHref}
+                      prefetch={false}
                       onClick={onClose}
                       className="mb-1.5 font-display text-[0.9rem] font-light underline underline-offset-4 text-[var(--brand-cream-white)] transition-opacity duration-200 hover:opacity-75"
                     >
@@ -74,6 +78,7 @@ export function MegaMenu({ activeMenu, onClose }: MegaMenuProps) {
                       <Link
                         key={treatment.href}
                         href={treatment.href}
+                        prefetch={false}
                         onClick={onClose}
                         className="font-display text-[0.9rem] font-light text-[var(--brand-cream-white)] transition-opacity duration-200 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-cream-white)]"
                       >

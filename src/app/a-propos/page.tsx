@@ -12,9 +12,9 @@ import { Section } from "@/components/ui/Section";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
 export const metadata: Metadata = {
-  title: "À propos",
+  title: "About",
   description:
-    "Découvrez Solenne à Bastia : une vision moderne de la médecine esthétique alliant rigueur médicale, technologies de pointe et expérience apaisante.",
+    "Discover Solenne in Bastia, Corsica: a modern vision of aesthetic medicine uniting clinical rigor, advanced technologies, and serene care.",
   alternates: {
     canonical: "/a-propos",
   },

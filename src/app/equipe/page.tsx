@@ -9,9 +9,9 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 
 export const metadata: Metadata = {
-  title: "L’équipe",
+  title: "Team",
   description:
-    "Rencontrez les médecins et l’équipe médicale Solenne à Bastia : expertise esthétique, écoute et accompagnement sur mesure.",
+    "Meet the Solenne aesthetic physicians and medical team in Bastia: clinical expertise, attentive listening, and bespoke care.",
   alternates: {
     canonical: "/equipe",
   },
@@ -28,7 +28,7 @@ export default function TeamPage() {
           </Heading>
           <a
             href="#equipe-doctors"
-            aria-label="Découvrir les praticiens"
+            aria-label="Meet the physicians"
             className="inline-flex h-11 w-11 items-center justify-center text-[var(--brand-deep-black)] transition-transform duration-200 hover:translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-cherry-red)]"
           >
             <ArrowDown className="h-5 w-5" strokeWidth={1.25} aria-hidden="true" />

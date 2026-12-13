@@ -127,56 +127,116 @@ export function NarrativeSection() {
       });
     });
 
-    // Desktop hover cursor parallax & magnetic attraction
+    // Desktop hover cursor parallax & magnetic attraction — runs only while in viewport and active
     let rafId = 0;
     const canHover = window.matchMedia("(hover: hover) and (min-width: 1024px)").matches;
     if (canHover) {
+      let inView = false;
       let mouseX = window.innerWidth / 2;
       let mouseY = window.innerHeight / 2;
+      let cachedSectionRect = section.getBoundingClientRect();
+      let cachedCenters = frameRefs.current.map((el) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+      });
       const state = MAGNET_SPECS.map(() => ({ tx: 0, ty: 0 }));
 
-      const onMouseMove = (event: MouseEvent) => {
-        mouseX = event.clientX;
-        mouseY = event.clientY;
+      const refreshRects = () => {
+        cachedSectionRect = section.getBoundingClientRect();
+        cachedCenters = frameRefs.current.map((el) => {
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+        });
       };
-      window.addEventListener("mousemove", onMouseMove, { passive: true });
 
       const tick = () => {
-        const sRect = section.getBoundingClientRect();
-        const nx = (mouseX - sRect.left) / (sRect.width || window.innerWidth) - 0.5;
-        const ny = (mouseY - sRect.top) / (sRect.height || window.innerHeight) - 0.5;
+        rafId = 0;
+        if (!inView) return;
 
+        const nx =
+          (mouseX - cachedSectionRect.left) / (cachedSectionRect.width || window.innerWidth) -
+          0.5;
+        const ny =
+          (mouseY - cachedSectionRect.top) / (cachedSectionRect.height || window.innerHeight) -
+          0.5;
+
+        let settled = true;
         frameRefs.current.forEach((el, idx) => {
           if (!el) return;
           const spec = MAGNET_SPECS[idx % MAGNET_SPECS.length];
           const cur = state[idx];
-          const r = el.getBoundingClientRect();
-          const dx = mouseX - (r.left + r.width / 2);
-          const dy = mouseY - (r.top + r.height / 2);
-          const dist = Math.hypot(dx, dy);
+          const center = cachedCenters[idx];
 
           let mx = 0;
           let my = 0;
-          if (dist < spec.magnetRadius) {
-            const pull = (1 - dist / spec.magnetRadius) * spec.magnetStrength;
-            mx = dx * pull;
-            my = dy * pull;
+          let dist = Infinity;
+          if (center) {
+            const dx = mouseX - (center.cx + cur.tx);
+            const dy = mouseY - (center.cy + cur.ty);
+            dist = Math.hypot(dx, dy);
+            if (dist < spec.magnetRadius) {
+              const pull = (1 - dist / spec.magnetRadius) * spec.magnetStrength;
+              mx = dx * pull;
+              my = dy * pull;
+            }
           }
 
+          const targetX = nx * spec.parallax + mx;
+          const targetY = ny * spec.parallax + my;
           const lerp = dist < spec.magnetRadius ? 0.14 : 0.08;
-          cur.tx += (nx * spec.parallax + mx - cur.tx) * lerp;
-          cur.ty += (ny * spec.parallax + my - cur.ty) * lerp;
+          const nextTx = cur.tx + (targetX - cur.tx) * lerp;
+          const nextTy = cur.ty + (targetY - cur.ty) * lerp;
+
+          if (Math.abs(targetX - nextTx) > 0.05 || Math.abs(targetY - nextTy) > 0.05) {
+            settled = false;
+          }
+
+          cur.tx = nextTx;
+          cur.ty = nextTy;
           el.style.transform = `translate3d(${cur.tx.toFixed(2)}px, ${cur.ty.toFixed(2)}px, 0)`;
         });
 
+        if (!settled) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      const startLoop = () => {
+        if (!inView || rafId) return;
         rafId = requestAnimationFrame(tick);
       };
 
-      rafId = requestAnimationFrame(tick);
+      const onMouseMove = (event: MouseEvent) => {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+        startLoop();
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = Boolean(entries[0]?.isIntersecting);
+          if (inView) {
+            refreshRects();
+            startLoop();
+          } else if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(section);
+
+      window.addEventListener("mousemove", onMouseMove, { passive: true });
+      window.addEventListener("resize", refreshRects, { passive: true });
 
       return () => {
-        cancelAnimationFrame(rafId);
+        io.disconnect();
+        if (rafId) cancelAnimationFrame(rafId);
         window.removeEventListener("mousemove", onMouseMove);
+        window.removeEventListener("resize", refreshRects);
         cleanupGsap();
       };
     }

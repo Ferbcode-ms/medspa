@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
@@ -10,14 +11,23 @@ import {
   DesktopNavigation,
   type ActiveMegaMenu,
 } from "@/components/navigation/DesktopNavigation";
-import { MegaMenu } from "@/components/navigation/MegaMenu";
-import { MobileNavigation } from "@/components/navigation/MobileNavigation";
+
+const MegaMenu = dynamic(
+  () => import("@/components/navigation/MegaMenu").then((m) => m.MegaMenu),
+  { ssr: false }
+);
+const MobileNavigation = dynamic(
+  () => import("@/components/navigation/MobileNavigation").then((m) => m.MobileNavigation),
+  { ssr: false }
+);
 
 export function Header() {
   const pathname = usePathname();
   const [activeMegaMenu, setActiveMegaMenu] = useState<ActiveMegaMenu>(null);
+  const [megaMenuLoaded, setMegaMenuLoaded] = useState(false);
   const [isHeaderHovered, setIsHeaderHovered] = useState(false);
   const [isFullscreenOpen, setIsFullscreenOpen] = useState(false);
+  const [mobileMenuLoaded, setMobileMenuLoaded] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -41,6 +51,7 @@ export function Header() {
 
   const handleOpenMegaMenu = useCallback((menu: ActiveMegaMenu) => {
     clearMenuTimer();
+    setMegaMenuLoaded(true);
     setActiveMegaMenu(menu);
   }, []);
 
@@ -129,7 +140,7 @@ export function Header() {
                 href="/"
                 onMouseEnter={handleCloseMegaMenu}
                 className="relative block w-[6.1rem] min-[390px]:w-[7.2rem] sm:w-[8.5rem] 2xl:w-[9rem] shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
-                aria-label={`${siteConfig.brandName} — Accueil`}
+                aria-label={`${siteConfig.brandName} — Home`}
               >
                 <BrandWordmark
                   className={cn(
@@ -164,11 +175,10 @@ export function Header() {
                 {siteConfig.giftCardLabel}
               </Link>
 
-              <a
+              <Link
                 href={siteConfig.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 onMouseEnter={handleCloseMegaMenu}
+                onClick={handleCloseMegaMenu}
                 className={cn(
                   actionButtonClasses,
                   "gap-1.5 min-[390px]:gap-2 sm:gap-2.5 whitespace-nowrap px-2.5 min-[390px]:px-4 sm:px-5 xl:px-5 2xl:px-6"
@@ -177,7 +187,7 @@ export function Header() {
                 <WaveMonogram />
                 <span className="hidden md:inline">{siteConfig.bookingLabel}</span>
                 <span className="md:hidden">{siteConfig.bookingMobileLabel}</span>
-              </a>
+              </Link>
 
               <button
                 type="button"
@@ -187,6 +197,7 @@ export function Header() {
                 onMouseEnter={handleCloseMegaMenu}
                 onClick={() => {
                   handleCloseMegaMenu();
+                  setMobileMenuLoaded(true);
                   setIsFullscreenOpen(true);
                 }}
                 className={cn(
@@ -200,13 +211,17 @@ export function Header() {
           </div>
         </div>
 
-        <MegaMenu activeMenu={activeMegaMenu} onClose={handleCloseMegaMenu} />
+        {megaMenuLoaded && (
+          <MegaMenu activeMenu={activeMegaMenu} onClose={handleCloseMegaMenu} />
+        )}
       </header>
 
-      <MobileNavigation
-        isOpen={isFullscreenOpen}
-        onClose={() => setIsFullscreenOpen(false)}
-      />
+      {mobileMenuLoaded && (
+        <MobileNavigation
+          isOpen={isFullscreenOpen}
+          onClose={() => setIsFullscreenOpen(false)}
+        />
+      )}
     </>
   );
 }
